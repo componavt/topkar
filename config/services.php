@@ -33,4 +33,8 @@ return [
     'ristikanza' => [
         'access_token' => env('TOPKAR_API_TOKEN'),
     ],
+
+    'vepkar' => [
+        'url' => env('VEPKAR_URL', 'https://dictorpus.krc.karelia.ru/'),
+    ],
 ];
