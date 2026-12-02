@@ -56,7 +56,9 @@ http://topkar.krc.karelia.ru/ru/dict/toponyms/19388</i></li> '
 
     'list_of_videos' => '<h2>Видеозаписи</h2>'
         . '<ol>'
-        . '<li><a href="https://www.youtube.com/watch?v=Hv7FrSJL_QU">Интерактивная карта географических названий</a>, 2026'
+        . '<li>Интерактивная карта географических названий
+        (<a href="https://www.youtube.com/watch?v=Hv7FrSJL_QU">YouTube</a>,
+        <a href="https://rutube.ru/video/565256d5f1bf68c27238c64e91827fc2/">Rutube</a>), 2026'
         . '<li><a href="https://www.youtube.com/watch?v=7khxXmWET5o">Топонимия Карелии и связанные данные</a>, 2023'
         . '</ol>',
 

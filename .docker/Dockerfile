@@ -1,9 +1,9 @@
 FROM php:7.4-apache
 
-# Включить mod_rewrite
+# Р’РєР»СЋС‡РёС‚СЊ mod_rewrite
 RUN a2enmod rewrite
 
-# Установить зависимости и PHP-расширения (Laravel 8 требует больше)
+# РЈСЃС‚Р°РЅРѕРІРёС‚СЊ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё Рё PHP-СЂР°СЃС€РёСЂРµРЅРёСЏ (Laravel 8 С‚СЂРµР±СѓРµС‚ Р±РѕР»СЊС€Рµ)
 RUN apt-get update && apt-get install -y \
     libzip-dev \
     libpng-dev \
@@ -18,10 +18,10 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install pdo pdo_mysql zip gd \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Копируем конфиг Apache
+# РљРѕРїРёСЂСѓРµРј РєРѕРЅС„РёРі Apache
 COPY .docker/000-default.conf /etc/apache2/sites-available/000-default.conf
 
-# Закомментировать глобальный DocumentRoot
+# Р—Р°РєРѕРјРјРµРЅС‚РёСЂРѕРІР°С‚СЊ РіР»РѕР±Р°Р»СЊРЅС‹Р№ DocumentRoot
 RUN sed -i 's|DocumentRoot /var/www/html|#DocumentRoot /var/www/html|g' /etc/apache2/apache2.conf
 
 WORKDIR /var/www/html
