@@ -270,10 +270,20 @@
 <!-- Events -->
 <?php $count=1;?>
     <h3>{{trans('misc.record_places')}}</h3>
-<div style="background-color: #eceeed">
-<div class='row'>
-    <div class="col-sm-2"><b>{{trans('toponym.place_now')}}</b></div>
-    <div class="col-sm-3"><b>{{trans('toponym.place_early')}}</b></div>
+    <div style="background-color: #eceeed">
+    <div class='row'>
+        <div class="col-sm-2">
+        <b>{{trans('toponym.place_now')}}</b>
+        <i onclick="addSettlement(true)"
+           class="call-add fa fa-plus fa-lg"
+           title="{{trans('toponym.add_settlement')}}"></i>
+    </div>
+    <div class="col-sm-3">
+        <b>{{trans('toponym.place_early')}}</b>
+        <i onclick="addSettlement1926(true)"
+           class="call-add fa fa-plus fa-lg"
+           title="{{trans('toponym.add_settlement1926')}}"></i>
+    </div>
     <div class="col-sm-2"><b>{{mb_ucfirst(trans('messages.year'))}}</b></div>
     <div class="col-sm-2"><b>{{trans('navigation.informants')}}</b></div>
     <div class="col-sm-3"><b>{{trans('navigation.recorders')}}</b></div>

@@ -1,7 +1,7 @@
 .form-group .select2-container .select2-selection--single {
     height: 50px;
     border-color: #ced4da;
-    box-shadow: 0 0 10px rgba(0,0,0,.075);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .075);
 }
 
 .form-group .select2-container--default .select2-selection--single .select2-selection__rendered {
@@ -28,27 +28,29 @@
 
 .form-group .select2-container--default .select2-selection--multiple .select2-selection__choice {
     background: none;
-    border: none;    
+    border: none;
 }
 
 .form-group .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
-    border: none;    
+    border: none;
 }
 
-.form-group .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover, 
+.form-group .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover,
 .form-group .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:focus {
-    background: none;    
+    background: none;
 }
 
-.form-group .select2-container--default .select2-search--inline .select2-search__field {    
+.form-group .select2-container--default .select2-search--inline .select2-search__field {
     color: #9ba9c2;
     min-height: 30px;
-    padding: 6px 18px;
+    padding: 6px 0;
 }
 
 .form-group .select2-search__field::-webkit-input-placeholder,
 .form-group .select2-search__field::placeholder {
-    color: #5f749b/*#9ba9c2*/;
+    color: #5f749b
+        /*#9ba9c2*/
+    ;
 }
 
 .form-group .select2-container--default .select2-selection--single {

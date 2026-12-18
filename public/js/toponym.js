@@ -96,9 +96,23 @@ function saveSelsovet1926() {
     });
 }
 
-function addSettlement() {
-    $("#modalAddSettlement #region_id").val($("#toponymForm #region_id").val());
-    $("#modalAddSettlement #district_id").val($("#toponymForm #district_id").val());
+function addSettlement(dictionaryOnly = false) {
+    var $modal = $("#modalAddSettlement");
+
+    $modal.find("#region_id").val(
+        dictionaryOnly ? null : $("#toponymForm #region_id").val()
+    );
+
+    if (dictionaryOnly) {
+        $modal.find("#districts_0__id_").val(null).trigger("change.select2");
+        $modal.find("#districts_0__from_, #districts_0__to_").val("");
+    } else {
+        $modal.find("#districts_0__id_")
+            .val($("#toponymForm #district_id").val())
+            .trigger("change.select2");
+    }
+
+    $("#modalAddSettlement").data("dictionaryOnly", dictionaryOnly);
     $("#modalAddSettlement").modal('show');
 
     $("#modalAddSettlement .close, #modalAddSettlement .cancel").click(function () {
@@ -119,6 +133,7 @@ function saveSettlement() {
         'geotype_id': $("#modalAddSettlement #geotype_id").val(),
         'locale': $("#locale").val()
     };
+    var dictionaryOnly = $("#modalAddSettlement").data("dictionaryOnly");
     //console.log(data);
 
     $.ajax({
@@ -126,13 +141,14 @@ function saveSettlement() {
         data: data,
         type: 'GET',
         success: function (settlement) {
-            if (settlement) {
+            if (settlement && !dictionaryOnly) {
                 var opt = new Option(settlement['name'], settlement['id']);
                 $("#toponymForm #settlement_id").append(opt);
-                opt.setAttribute('selected', 'selected')
+                opt.setAttribute('selected', 'selected');
+
                 var opt2 = new Option(settlement['district_name'], settlement['district_id']);
                 $("#toponymForm #district_id").append(opt2);
-                opt2.setAttribute('selected', 'selected')
+                opt2.setAttribute('selected', 'selected');
             }
             $("#modalAddSettlement").modal('hide');
         },
@@ -144,10 +160,20 @@ function saveSettlement() {
     });
 }
 
-function addSettlement1926() {
-    $("#modalAddSettlement1926 #region1926_id").val($("#toponymForm #region1926_id").val());
-    $("#modalAddSettlement1926 #district1926_id").val($("#toponymForm #district1926_id").val());
-    $("#modalAddSettlement1926 #selsovet_id").val($("#toponymForm #selsovet1926_id").val());
+function addSettlement1926(dictionaryOnly = false) {
+    var $modal = $("#modalAddSettlement1926");
+
+    $modal.find("#region1926_id").val(
+        dictionaryOnly ? null : $("#toponymForm #region1926_id").val()
+    );
+    $modal.find("#district1926_id")
+        .val(dictionaryOnly ? null : $("#toponymForm #district1926_id").val())
+        .trigger("change.select2");
+    $modal.find("#selsovet_id")
+        .val(dictionaryOnly ? null : $("#toponymForm #selsovet1926_id").val())
+        .trigger("change.select2");
+
+    $("#modalAddSettlement1926").data("dictionaryOnly", dictionaryOnly);
     $("#modalAddSettlement1926").modal('show');
 
     $("#modalAddSettlement1926 .close, #modalAddSettlement1926 .cancel").click(function () {
@@ -163,6 +189,7 @@ function saveSettlement1926() {
     var route = '/dict/settlements1926/store';
     var test_url = '?name_ru=' + name_ru + '&name_en=' + name_en + '&name_krl=' + name_krl + '&selsovet_id=' + selsovet_id;
     var locale = $("#locale").val();
+    var dictionaryOnly = $("#modalAddSettlement1926").data("dictionaryOnly");
 
     $.ajax({
         url: route,
@@ -174,13 +201,13 @@ function saveSettlement1926() {
         },
         type: 'GET',
         success: function (settlement) {
-            if (settlement) {
+            if (settlement && !dictionaryOnly) {
                 var opt = new Option(settlement['name'], settlement['id']);
                 $("#toponymForm #settlement1926_id").append(opt);
                 opt.setAttribute('selected', 'selected')
                 var opt2 = new Option(settlement['selsovet_name'], settlement['selsovet_id']);
                 $("#toponymForm #selsovet1926_id").append(opt2);
-                opt2.setAttribute('selected', 'selected')
+                opt2.setAttribute('selected', 'selected');
             }
             $("#modalAddSettlement1926").modal('hide');
         },
