@@ -3,7 +3,7 @@
 @section('headTitle', trans('navigation.on_map'))
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}  
+        {!!Html::style('css/select2.min.css')!!}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
      integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
      crossorigin=""/>
@@ -12,16 +12,16 @@
 
 @section('header', trans('navigation.toponyms'))
 
-@section('search_form')   
+@section('search_form')
     <h2>{{ trans('navigation.search_by_toponyms'). ' '. mb_strtolower(trans('navigation.on_map')) }}</h2>
     @include("dict.toponyms.form._search", ['route' => route('toponyms.on_map'), 'for_map'=>1])
-     <div class="row" style='line-height: 26px;'>  
+     <div class="row" style='line-height: 26px;'>
          <div class="col-sm-6">
     @if ($show_count == $total_rec)
         @include('widgets.found_records', ['n_records'=>$show_count])
     @else
-        <p>{!! __('toponym.found_from', 
-            ['show_count'=>number_format($show_count, 0, ',', ' '), 
+        <p>{!! __('toponym.found_from',
+            ['show_count'=>number_format($show_count, 0, ',', ' '),
              'total'=>number_format($total_rec, 0, ',', ' ')]) !!}
         </p>
     @endif
@@ -32,14 +32,14 @@
     </div>
 @endsection
 
-@section('wide-block')   
+@section('wide-block')
     @if (empty($url_args['only_exact_coords']))
     <div class="row" style="margin-bottom: 20px;">
-        <div class="col-sm-4"><img src="/images/markers/marker-icon-blue.png" class="legend-icon"> 
+        <div class="col-sm-4"><img src="/images/markers/marker-icon-blue.png" class="legend-icon">
             {{ __('toponym.coord_toponym') }}</div>
-        <div class="col-sm-4"><img src="/images/markers/marker-icon-grey.png" class="legend-icon"> 
+        <div class="col-sm-4"><img src="/images/markers/marker-icon-grey.png" class="legend-icon">
             {{ __('toponym.coord_settl') }}</div>
-        <div class="col-sm-4"><img src="/images/markers/marker-icon-violet.png" class="legend-icon"> 
+        <div class="col-sm-4"><img src="/images/markers/marker-icon-violet.png" class="legend-icon">
             {{ __('toponym.coord_toponyms') }}</div>
     </div>
     @endif
@@ -63,7 +63,7 @@
         $('.select-structhier').select2({allowClear: false, placeholder: '{{trans('misc.structhier')}}'});
         $('.select-ethnos_territory').select2({allowClear: false, placeholder: '{{trans('misc.ethnos_territory')}}'});
         $('.select-etymology_nation').select2({allowClear: false, placeholder: '{{trans('misc.etymology_nation')}}'});
-        
+
         selectDistrict('search_regions', '{{app()->getLocale()}}', '{{trans('toponym.district')}}', false);
         selectSettlement('search_regions', 'search_districts', '{{app()->getLocale()}}', '{{trans('toponym.settlement')}}', false);
         selectSettlement('search_regions', 'search_districts', '{{app()->getLocale()}}', '{{trans('misc.record_place')}}', false, '.select-record-place');
@@ -72,11 +72,12 @@
         selectSettlement1926('search_regions1926', 'search_districts1926', 'search_selsovets1926', '{{app()->getLocale()}}', '{{trans('toponym.settlement1926')}}', false);
         selectSettlement1926('search_regions1926', 'search_districts1926', 'search_selsovets1926', '{{app()->getLocale()}}', '{{trans('misc.record_place_brief')}}', false, '.select-record-place1926');
         selectStruct('search_structhiers', '{{app()->getLocale()}}', '{{trans('misc.struct')}}', false);
-        
+
         $('input[type=reset]').on('click', function (e) {
+            e.preventDefault();
         @foreach (['geotypes', 'ethnos_territories', 'etymology_nations', 'regions',
-                   'districts', 'settlements', 'record_places', 'regions1926', 
-                   'districts1926', 'selsovets1926', 'settlements1926', 'sources', 
+                   'districts', 'settlements', 'record_places', 'regions1926',
+                   'districts1926', 'selsovets1926', 'settlements1926', 'record_places1926', 'sources',
                    'structhiers', 'structs', 'informants', 'recorders'] as $f)
             $('#search_{{ $f }}').val(null).trigger('change');
         @endforeach
@@ -88,8 +89,8 @@
             $('input[name="{{ $f }}"]').prop('checked', false);
         @endforeach
         });
-            $('#search_toponym').prop('checked', false);
-        });    
-        
+            $('#search_toponym').val('');
+        });
+
 @stop
 

@@ -4,25 +4,25 @@
 @section('header', trans('navigation.toponyms'))
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}  
+        {!!Html::style('css/select2.min.css')!!}
 @endsection
-    
-@section('search_form')   
+
+@section('search_form')
     <h2>{{ trans('navigation.search_by_toponyms'). ' '. mb_strtolower(trans('navigation.with_wd')) }}</h2>
     @include("dict.toponyms.form._search_with", ['route' => 'with_wd'])
     @include('widgets.found_records', ['n_records'=>$n_records, 'template'=>'toponyms'])
 @endsection
-        
-@section('main')   
-    @section('table_block')   
+
+@section('main')
+    @section('table_block')
         @if ($toponyms->count())
         <table class="table table-striped table-hover wide-md">
-            <tr><th>&numero;</th>    
+            <tr><th>&numero;</th>
                 <th>{{trans('toponym.toponym')}}</th>
                 <th>{{trans('toponym.wd_URL')}}</th>
                 <th>{{trans('misc.geotype')}}</th>
                 <th>{{trans('toponym.location')}} / <br>
-                    {{trans('toponym.location_1926')}}</th>       
+                    {{trans('toponym.location_1926')}}</th>
             </tr>
 
             @foreach( $toponyms as $r ) <?php //dd($r) ?>
@@ -42,7 +42,7 @@
                 </td>
                 <td>{{ optional($r->geotype)->name }}</td>
                 <td>{{ $r->location }} / <br>
-                    {{ $r->location1926 }}</td>                
+                    {{ $r->location1926 }}</td>
             </tr>
             @endforeach
         </table>
@@ -52,7 +52,7 @@
         @endif
     @endsection
 @endsection
-                
+
 @section('footScriptExtra')
         {!!Html::script('js/select2.min.js')!!}
         {!!Html::script('js/lists.js')!!}
@@ -61,15 +61,16 @@
 @section('jqueryFunc')
         $('.select-geotype').select2({allowClear: false, placeholder: '{{trans('misc.geotype')}}'});
         $('.select-region').select2({allowClear: false, placeholder: '{{trans('toponym.region')}}'});
-        
+
         selectDistrict('search_regions', '{{app()->getLocale()}}', '{{trans('toponym.district')}}', false);
         selectSettlement('search_regions', 'search_districts', '{{app()->getLocale()}}', '{{trans('toponym.settlement')}}', false);
-        
+
         $('input[type=reset]').on('click', function (e) {
+            e.preventDefault();
         @foreach (['geotypes', 'regions', 'districts', 'settlements'] as $f)
             $('#search_{{ $f }}').val(null).trigger('change');
         @endforeach
-            $('#search_toponym').attr('value','');
+            $('#search_toponym').val('');
         });
 @stop
-                
+

@@ -4,25 +4,25 @@
 @section('header', trans('navigation.nladoga'))
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}  
+        {!!Html::style('css/select2.min.css')!!}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
      integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
      crossorigin=""/>
 <link rel="stylesheet" href="/css/map.css"/>
-        {!!Html::style('css/leaflet.css')!!}  
+        {!!Html::style('css/leaflet.css')!!}
 @stop
 
 
-@section('search_form')   
+@section('search_form')
     <h2>{{ trans('navigation.search_by_nladoga'). ' '. mb_strtolower(trans('navigation.on_map')) }}</h2>
     @include("dict.toponyms.form._search_nladoga", ['route' => 'nladoga.on_map', 'for_map'=>1])
-     <div class="row" style='line-height: 26px;'>  
+     <div class="row" style='line-height: 26px;'>
          <div class="col-sm-6">
     @if ($show_count == $total_rec)
         @include('widgets.found_records', ['n_records'=>$show_count])
     @else
-        <p>{!! __('toponym.found_from', 
-            ['show_count'=>number_format($show_count, 0, ',', ' '), 
+        <p>{!! __('toponym.found_from',
+            ['show_count'=>number_format($show_count, 0, ',', ' '),
              'total'=>number_format($total_rec, 0, ',', ' ')]) !!}
         </p>
     @endif
@@ -33,14 +33,14 @@
     </div>
 @endsection
 
-@section('wide-block')   
+@section('wide-block')
     @if (empty($url_args['only_exact_coords']))
     <div class="row" style="margin-bottom: 20px;">
-        <div class="col-sm-4"><img src="/images/markers/marker-icon-blue.png" class="legend-icon"> 
+        <div class="col-sm-4"><img src="/images/markers/marker-icon-blue.png" class="legend-icon">
             {{ __('toponym.coord_toponym') }}</div>
-        <div class="col-sm-4"><img src="/images/markers/marker-icon-grey.png" class="legend-icon"> 
+        <div class="col-sm-4"><img src="/images/markers/marker-icon-grey.png" class="legend-icon">
             {{ __('toponym.coord_settl') }}</div>
-        <div class="col-sm-4"><img src="/images/markers/marker-icon-violet.png" class="legend-icon"> 
+        <div class="col-sm-4"><img src="/images/markers/marker-icon-violet.png" class="legend-icon">
             {{ __('toponym.coord_toponyms') }}</div>
     </div>
     @endif
@@ -55,17 +55,18 @@
 @endsection
 
 @section('jqueryFunc')
-        $('.select-geotype').select2({allowClear: false, placeholder: '{{trans('misc.geotype')}}'});        
+        $('.select-geotype').select2({allowClear: false, placeholder: '{{trans('misc.geotype')}}'});
         selectDistrict('search_regions', '{{app()->getLocale()}}', '{{trans('toponym.district')}}', false);
         selectSettlement('search_regions', 'search_districts', '{{app()->getLocale()}}', '{{trans('toponym.settlement')}}', false);
         selectSelsovet1926ForRegions([{{ $nladoga_region1926 }}], 'search_districts1926', '{{app()->getLocale()}}', '{{trans('toponym.selsovet_volost')}}', false);
         selectSettlement1926ForRegions([{{ $nladoga_region1926 }}], 'search_districts1926', 'search_selsovets1926', '{{app()->getLocale()}}', '{{trans('toponym.settlement')}}', false);
         selectSource();
-        
+
         $('input[type=reset]').on('click', function (e) {
+            e.preventDefault();
         @foreach (['geotypes', 'ethnos_territories', 'etymology_nations', 'regions',
-                   'districts', 'settlements', 'record_places', 'regions1926', 
-                   'districts1926', 'selsovets1926', 'settlements1926', 'sources', 
+                   'districts', 'settlements', 'record_places', 'regions1926',
+                   'districts1926', 'selsovets1926', 'settlements1926', 'sources',
                    'structhiers', 'structs', 'informants', 'recorders'] as $f)
             $('#search_{{ $f }}').val(null).trigger('change');
         @endforeach
@@ -77,7 +78,7 @@
             $('input[name="{{ $f }}"]').prop('checked', false);
         @endforeach
         });
-            $('#search_toponym').attr('value','');
-        });        
+            $('#search_toponym').val('');
+        });
 @stop
 

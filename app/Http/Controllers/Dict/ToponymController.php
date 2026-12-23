@@ -888,7 +888,12 @@ class ToponymController extends Controller
                         $toponym->district_id = $settlement->districts()->first()->id;
                     }
                 }
-                if (!empty($copy_coords) && $settlement) {
+                if (
+                    !empty($copy_coords) && $settlement
+                    && is_numeric($settlement->latitude) && is_numeric($settlement->longitude)
+                    && ($toponym->latitude === null || $toponym->latitude === '')
+                    && ($toponym->longitude === null || $toponym->longitude === '')
+                ) {
                     $toponym->latitude = $settlement->latitude;
                     $toponym->longitude = $settlement->longitude;
                 }

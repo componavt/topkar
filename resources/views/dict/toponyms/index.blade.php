@@ -122,12 +122,13 @@
         selectStruct('search_structhiers', '{{app()->getLocale()}}', '{{trans('misc.struct')}}', false);
 
         $('input[type=reset]').on('click', function (e) {
+            e.preventDefault();
         @foreach (['geotypes', 'ethnos_territories', 'etymology_nations', 'regions',
                    'districts', 'settlements', 'record_places', 'regions1926',
-                   'districts1926', 'selsovets1926', 'settlements1926', 'sources',
+                   'districts1926', 'selsovets1926', 'settlements1926', 'record_places1926', 'sources',
                    'structhiers', 'structs', 'informants', 'recorders'] as $f)
             $('#search_{{ $f }}').val(null).trigger('change');
         @endforeach
-            $('#search_toponym').attr('value','');
+            $('#search_toponym').val('');
         });
 @stop

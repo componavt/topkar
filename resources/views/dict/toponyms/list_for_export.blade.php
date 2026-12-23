@@ -1,30 +1,30 @@
 @extends('layouts.master')
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}  
+        {!!Html::style('css/select2.min.css')!!}
 @endsection
-    
+
 @section('headTitle', trans('navigation.toponyms'))
 @section('header', trans('navigation.toponyms'))
 
-@section('search_form')   
+@section('search_form')
     <h2>{{ __('navigation.export_toponyms') }}</h2>
     @include("dict.toponyms.form._search", ['route' => route('toponyms.list_for_export')])
     @include('widgets.found_records', ['n_records'=>$n_records, 'template'=>'toponyms'])
 @endsection
-            
-@section('table_block')   
+
+@section('table_block')
     @if ($toponyms->count())
     <h2>{{ __('search.search_results') }}</h2>
-    
+
     {!! Form::open(['url' => route('toponyms.export'), 'method' => 'post']) !!}
     @include('widgets.form._url_args_by_post',['url_args'=>$url_args])
-    
+
     <table id="toponyms" class="table table-striped table-hover wide-md">
         <tr>
-            <td><input id="toggler" type='checkbox' checked="" 
+            <td><input id="toggler" type='checkbox' checked=""
                        onChange="toggleChecked(this, '#toponyms input[type=checkbox]')"></td>
-            <td>&numero;</td>    
+            <td>&numero;</td>
             <td><input name="with_district" type='checkbox' checked="" value="1">
                 {{ __('toponym.district') }} / {{ __('toponym.district1926') }}</td>
             <td><input name="with_settlement" type='checkbox' checked="" value="1">
@@ -41,20 +41,20 @@
             @endif --}}
         </tr>
 
-        @foreach( $toponyms as $r ) 
+        @foreach( $toponyms as $r )
         <tr>
             <td><input type="checkbox" name="toponyms[]" value="{{ $r->id }}" checked=""></td>
-            
+
             <td>{{ $loop->iteration + $url_args['portion']*($url_args['page'] - 1) }}{{-- Starts with 1 --}}</td>
-            
+
             <td>{{ $r->district_name }}@if ($r->district1926_name)
             / {{ $r->district1926_name }}@endif
             </td>
-            
+
             <td>{{ $r->settlement_name }}@if ($r->settlement1926_name)
             / {{ $r->settlement1926_name }}@endif
             </td>
-            
+
             <td style="font-weight: bold">
                 <a href="{{route("toponyms.show", $r).$args_by_get}}">{{ $r->name }}</a>
                 @if ($r->topnames()->count())
@@ -71,33 +71,33 @@
                 @endif
             </td>
             @endif--}}
-            
+
             <td>{{ optional($r->geotype)->name }}</td>
             <td>{!! preg_replace("/\n/", "<br>\n", $r->main_info) !!}</td>
             <td>{{ $r->legend }}</td>
 
 {{--            @if (user_can_edit())
             <td data-th="{{ trans('messages.actions') }}" style='text-align: center'>
-                @include('widgets.form.button._edit', 
+                @include('widgets.form.button._edit',
                         ['without_text' => 1,
                          'route' => route('toponyms.edit', $r)])
-                @include('widgets.form.button._delete', 
+                @include('widgets.form.button._delete',
                         ['without_text' => 1,
-                         'route' => 'toponyms.destroy', 
-                         'args'=>['toponym' => $r->id]])             
+                         'route' => 'toponyms.destroy',
+                         'args'=>['toponym' => $r->id]])
             </td>
             @endif--}}
         </tr>
         @endforeach
     </table>
-    
+
     @include('widgets.form.formitem._submit', ['title' => trans('messages.export_to_file')])
     {!! Form::close() !!}
 
     {{ $toponyms->appends($url_args)->onEachSide(3)->links() }}
     @endif
 @endsection
-                
+
 @section('footScriptExtra')
         {!! Html::script('js/select2.min.js') !!}
         {!! js('rec-delete-link') !!}
@@ -116,7 +116,7 @@
         $('.select-structhier').select2({allowClear: false, placeholder: '{{trans('misc.structhier')}}', width: '100%'});
         $('.select-ethnos_territory').select2({allowClear: false, placeholder: '{{trans('misc.ethnos_territory')}}', width: '100%'});
         $('.select-etymology_nation').select2({allowClear: false, placeholder: '{{trans('misc.etymology_nation')}}', width: '100%'});
-        
+
         selectDistrict('search_regions', '{{app()->getLocale()}}', '{{trans('toponym.district')}}', false);
         selectSettlement('search_regions', 'search_districts', '{{app()->getLocale()}}', '{{trans('toponym.settlement')}}', false);
         selectSettlement('search_regions', 'search_districts', '{{app()->getLocale()}}', '{{trans('misc.record_place')}}', false, '.select-record-place');
@@ -129,14 +129,15 @@
         $('.select-region-link').select2({allowClear: false, placeholder: '{{trans('toponym.region')}}'});
         selectDistrict('region_link', '{{app()->getLocale()}}', '{{trans('toponym.district')}}', false, '.select-district-link');
         selectSettlement('region_link', 'district_link', '{{app()->getLocale()}}', '{{trans('toponym.settlement')}}', false, '.select-settlement-link');
-        
+
         $('input[type=reset]').on('click', function (e) {
+            e.preventDefault();
         @foreach (['geotypes', 'ethnos_territories', 'etymology_nations', 'regions',
-                   'districts', 'settlements', 'record_places', 'regions1926', 
-                   'districts1926', 'selsovets1926', 'settlements1926', 'sources', 
+                   'districts', 'settlements', 'record_places', 'regions1926',
+                   'districts1926', 'selsovets1926', 'settlements1926', 'record_places1926', 'sources',
                    'structhiers', 'structs', 'informants', 'recorders'] as $f)
             $('#search_{{ $f }}').val(null).trigger('change');
         @endforeach
-            $('#search_toponym').attr('value','');
+            $('#search_toponym').val('');
         });
 @stop

@@ -89,10 +89,11 @@
         @endforeach
 
         $('input[type=reset]').on('click', function (e) {
+            e.preventDefault();
             $('#search_geotypes').val(null).trigger('change');
         @foreach ([7,8] as $hier_id)
             $('.select-struct{{ $hier_id }}').val(null).trigger('change');
         @endforeach
-            $('#search_name').attr('value','');
+            $('#search_name').val('');
         });
 @endsection
