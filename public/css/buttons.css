@@ -5,7 +5,7 @@
     text-transform: uppercase;
 }
 
-.btn-default.focus, 
+.btn-default.focus,
 .btn-default:focus {
     border: none;
 }
@@ -27,12 +27,12 @@
 }
 
 .btn-secondary:hover {
-  color: #fff;
-  background-color: #d15454;
-  border-color: #d15454;
+    color: #fff;
+    background-color: #d15454;
+    border-color: #d15454;
 }
 
-.btn-grey.active, 
+.btn-grey.active,
 .btn-grey:hover,
 .btn-grey:active,
 .btn-grey {
@@ -41,13 +41,17 @@
     border-color: #e6e6e6;
 }
 
-.btn-primary.active, 
-.btn-primary:active, 
-.btn-primary.focus, 
+.btn-primary.active,
+.btn-primary:active,
+.btn-primary.focus,
 .btn-primary:focus,
-.open > .dropdown-toggle.btn-primary {
+.open>.dropdown-toggle.btn-primary {
     background-color: #194230;
     border: none;
+}
+
+.btn-sm {
+    font-size: 12px;
 }
 
 .link-button {
@@ -65,13 +69,12 @@
 }
 
 .call-add {
-  color: #337ab7;
-  cursor: pointer;
+    color: #337ab7;
+    cursor: pointer;
 }
 
-@media screen and (max-width: 320px) {    
+@media screen and (max-width: 320px) {
     .btn-primary {
-        font-size: 14px;   
+        font-size: 14px;
     }
 }
-

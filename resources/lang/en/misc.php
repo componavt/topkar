@@ -14,6 +14,7 @@ return [
     */
 
     'add_geotype' => 'Add a geotype',
+    'add_source' => 'Add a source',
     'add_struct' => 'Add a structure',
 
     'birth_date' => 'Birth date',

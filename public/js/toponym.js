@@ -337,6 +337,57 @@ function saveStruct() {
     });
 }
 
+function addSource() {
+    $('#modalAddSource').modal('show');
+
+    $("#modalAddSource .close, #modalAddSource .cancel").click(function () {
+        $("#modalAddSource").modal('hide');
+    });
+}
+
+function saveSource(route, token) {
+    var $modal = $('#modalAddSource');
+
+    if ($modal.data('saving')) {
+        return;
+    }
+
+    var data = { _token: token };
+    data.locale = $modal.find('[name="locale"]').val();
+    var fields = ['name_ru', 'short_ru', 'name_en', 'short_en', 'year'];
+
+    fields.forEach(function (name) {
+        data[name] = $modal.find('[name="' + name + '"]').val();
+    });
+
+    $modal.data('saving', true);
+
+    $.ajax({
+        url: route,
+        method: 'POST',
+        data: data,
+        dataType: 'json'
+    }).done(function () {
+        fields.forEach(function (name) {
+            $modal.find('[name="' + name + '"]').val('');
+        });
+
+        $modal.modal('hide');
+    }).fail(function (xhr) {
+        var response = xhr.responseJSON || {};
+        var errors = response.errors || {};
+        var messages = [];
+
+        Object.keys(errors).forEach(function (name) {
+            messages = messages.concat(errors[name]);
+        });
+
+        alert(messages.join('\n') || response.message || 'Не удалось сохранить источник.');
+    }).always(function () {
+        $modal.removeData('saving');
+    });
+}
+
 function addTopName(locale) {
     var num = parseInt($('#add-top-name').attr('data-count'));
     $.ajax({
@@ -369,7 +420,7 @@ function addWrongName(locale) {
     });
 }
 
-function addSourceToponym(locale) {
+function addSourceRow(locale) {
     var num = $('#next-source_toponym-num').val();
     $.ajax({
         url: '/' + locale + '/misc/source_toponym/create',

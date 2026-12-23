@@ -373,7 +373,7 @@ function selectRecorder(locale = 'ru', placeholder = '', allow_clear = true, sel
     });
 }
 
-function selectSource(locale = 'ru', placeholder = '', allow_clear = true, selector = '.select-source', form = '', route = '/dict/sources/list') {
+function selectSource(locale = 'ru', placeholder = '', allow_clear = true, selector = '.select-source', form = '', route = '/misc/sources/list') {
     $(selector).select2({
         allowClear: allow_clear,
         placeholder: placeholder,

@@ -46,3 +46,17 @@ selectEventSettlement1926(null, '{{app()->getLocale()}}', '', false, '.select-ev
 selectInformant('{{app()->getLocale()}}', '', false, '.select-informant{{$i}}', '#toponymForm');
 selectRecorder('{{app()->getLocale()}}', '', false, '.select-recorder{{$i}}', '#toponymForm');
 
+$('#add-record-place-row').on('click', function () {
+    const template = document.getElementById('record-place-row-template');
+    const num = Number(template.dataset.nextNum);
+    const row_html = template.innerHTML.replace(/__ROW_NUM__/g, String(num));
+    const locale = '{{ app()->getLocale() }}';
+
+    template.insertAdjacentHTML('beforebegin', row_html);
+    template.dataset.nextNum = String(num + 1);
+
+    selectEventSettlement(null, locale, '', false, '.select-event-place' + num, '#toponymForm');
+    selectEventSettlement1926(null, locale, '', false, '.select-event-place1926_' + num, '#toponymForm');
+    selectInformant(locale, '', false, '.select-informant' + num, '#toponymForm');
+    selectRecorder(locale, '', false, '.select-recorder' + num, '#toponymForm');
+});

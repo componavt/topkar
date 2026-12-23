@@ -250,13 +250,24 @@
 </div><!-- eo row -->
 
 <!-- SourceToponyms -->
+<h3 style="margin-bottom: 0">
+    {{trans('toponym.sources')}}
+        <button type="button"
+                class="btn btn-link" style="padding:0"
+                title="Добавить строку"
+                aria-label="Добавить строку">
+            <i onclick="addSourceRow('{{app()->getLocale()}}')"
+               class="call-add fa fa-plus" aria-hidden="true"></i>
+        </button>
+</h3>
 <div style="background-color: #eceeed; margin-bottom: 20px">
-    <b>{{trans('toponym.sources')}}</b>
-    <i onclick="addSourceToponym('{{app()->getLocale()}}')" class="call-add fa fa-plus fa-lg" title="{{trans('messages.insert_new_field')}}"></i>
     <div class='row'>
         <div class="col-sm-1"></div>
         <div class="col-sm-3"><b>{{trans('toponym.mention')}}</b></div>
-        <div class="col-sm-4"><b>{{trans('toponym.source')}}</b></div>
+        <div class="col-sm-4">
+            <b>{{trans('toponym.source')}}</b>
+            <i onclick="addSource()" class="call-add fa fa-plus" aria-hidden="true" title="Добавить источник" aria-label="Добавить источник"></i>
+        </div>
     </div>
     @if ($action == 'edit')
         @foreach ($toponym->sourceToponyms as $st)
@@ -269,19 +280,27 @@
 
 <!-- Events -->
 <?php $count=1;?>
-    <h3>{{trans('misc.record_places')}}</h3>
+    <h3 style="margin-bottom: 0">
+        {{trans('misc.record_places')}}
+        <button type="button" id="add-record-place-row"
+                class="btn btn-link" style="padding:0"
+                title="Добавить строку"
+                aria-label="Добавить строку">
+            <i class="fa fa-plus" aria-hidden="true"></i>
+        </button>
+    </h3>
     <div style="background-color: #eceeed">
     <div class='row'>
         <div class="col-sm-2">
         <b>{{trans('toponym.place_now')}}</b>
         <i onclick="addSettlement(true)"
-           class="call-add fa fa-plus fa-lg"
+           class="call-add fa fa-plus"
            title="{{trans('toponym.add_settlement')}}"></i>
     </div>
     <div class="col-sm-3">
         <b>{{trans('toponym.place_early')}}</b>
         <i onclick="addSettlement1926(true)"
-           class="call-add fa fa-plus fa-lg"
+           class="call-add fa fa-plus"
            title="{{trans('toponym.add_settlement1926')}}"></i>
     </div>
     <div class="col-sm-2"><b>{{mb_ucfirst(trans('messages.year'))}}</b></div>
@@ -321,5 +340,16 @@
             'recorders_value' => [],
             'event' => null,
 ])
+<template id="record-place-row-template" data-next-num="{{ $count + 1 }}">
+    @include('misc.events._create_edit', [
+        'num' => '__ROW_NUM__',
+        'var_name' => 'new_events[__ROW_NUM__]',
+        'event' => null,
+        'settlements_value' => [],
+        'settlements1926_value' => [],
+        'informants_value' => [],
+        'recorders_value' => [],
+    ])
+</template>
 </div>
 @include('widgets.form.formitem._submit', ['title' => $submit_title])

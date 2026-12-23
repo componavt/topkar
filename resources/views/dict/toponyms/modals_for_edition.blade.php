@@ -43,3 +43,10 @@
 @include('widgets.modal',['name'=>'modalMap',
                        'title'=>trans('toponym.coords_from_map'),
                        'modal_view'=>'widgets.leaflet.karelia_on_map'])
+
+@include('widgets.modal',['name'=>'modalAddSource',
+                       'title'=>trans('misc.add_source'),
+                       'submit_onClick' => "saveSource('".route('sources.simpleStore')."', '".csrf_token()."')",
+                       'submit_title' => trans('messages.save'),
+                       'modal_view'=>'misc.sources._form_create_edit'])
+
