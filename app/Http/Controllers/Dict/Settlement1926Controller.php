@@ -43,9 +43,9 @@ class Settlement1926Controller extends Controller
         $args_by_get = $this->args_by_get;
         $url_args = $this->url_args;
 
-        $settlements1926 = Settlement1926::search($url_args);
-        $n_records = $settlements1926->count();
-        $settlements1926 = $settlements1926->paginate($this->url_args['portion']);
+        $settlements1926 = Settlement1926::search($url_args)
+            ->paginate($this->url_args['portion']);
+        $n_records = $settlements1926->total();
 
         $region_values = ['' => NULL] + Region::getList();
         $district1926_values = District1926::getList();
@@ -355,8 +355,10 @@ class Settlement1926Controller extends Controller
                     });
             });
         }
-        //dd(to_sql($settlements));
-        $settlements = $settlements->orderBy('name_' . $locale)->get();
+        $settlements = $settlements
+            //->with('selsovet1926')
+            ->orderBy('name_' . $locale)
+            ->get();
 
         foreach ($settlements as $settlement) {
             $name = $settlement->name;

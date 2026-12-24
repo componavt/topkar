@@ -456,6 +456,10 @@ trait ToponymSearch
             $toponyms->where('longitude', '<=', $url_args['max_lon']);
         }
 
+        if ($with_links && !$url_args['popup_all']) {
+            $toponyms->with('geotype');
+        }
+
         $toponyms_with_coords = $toponyms->take($limit)
             ->orderBy('name')->get();
         //dd(to_sql($toponyms_with_coords));
@@ -489,6 +493,7 @@ trait ToponymSearch
     public static function toponymsWithSettl26CoordsforMap($objs, $show_count, $limit, $url_args, $checked_ids, $with_links = true)
     {
         $toponyms = Toponym::search($url_args)
+            ->with('settlement1926')
             ->whereNotIn('id', $checked_ids)
             ->whereIn('settlement1926_id', function ($q2) use ($url_args) {
                 $q2->select('id')->from('settlements1926')
@@ -510,6 +515,9 @@ trait ToponymSearch
                     $q2->where('longitude', '<=', $url_args['max_lon']);
                 }
             })->take($limit - $show_count)
+            ->when($with_links && !$url_args['popup_all'], function ($query) {
+                $query->with('geotype');
+            })
             ->orderBy('name')->get();
         $show_count += sizeof($toponyms);
         //dump($show_count.',');
