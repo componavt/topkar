@@ -27,7 +27,7 @@ class SettlementController extends Controller
     {
         $this->middleware(
             'is_editor',
-            ['except' => ['index', 'list', 'onMap', 'show', 'sList']]
+            ['except' => ['index', 'listWithDistricts', 'onMap', 'show', 'sList']]
         );
         $this->url_args = Settlement::urlArgs($request);
 
@@ -97,15 +97,15 @@ class SettlementController extends Controller
         $sort_values = Settlement::sortList();
 
         return view('dict.settlements.on_map', compact(
-            'url_args',
             'args_by_get',
-            'locale',
-            'objs',
-            'total_rec',
-            'show_count',
-            'region_values',
             'district_values',
-            'sort_values'
+            'locale',
+            'region_values',
+            'objs',
+            'show_count',
+            'sort_values',
+            'total_rec',
+            'url_args',
         ));
     }
 
