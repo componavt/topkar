@@ -95,7 +95,7 @@
       @foreach ($objs as $obj)
         var marker = L.marker({ lon:{{ $obj['lon'] }} , lat: {{ $obj['lat'] }} },
                { icon: {{ $obj['color'] }}Icon })
-              .bindPopup('{!! $obj["popup"] !!}'
+              .bindPopup({!! json_encode($obj['popup'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
         @if ($obj['color'] != 'blue' && mb_strlen($obj["popup"]) > 300 || !empty($url_args['popup_all']))
                 ,{
                 @if ($obj['color'] != 'blue' && mb_strlen($obj["popup"]) > 300)

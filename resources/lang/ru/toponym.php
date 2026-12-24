@@ -80,12 +80,13 @@ return [
     'name' => 'Название',
     'new_toponyms' => 'Новые топонимы',
     'not_claster' => 'не груп&shy;пировать маркеры',
-
+    'no_results_with_coords' => 'У найденных поселений нет координат.',
     'official_name' => 'Заголовочное название',
 
     'on_vepkar' => 'На ВепКар',
     'only_exact_coords' => 'только с точными координатами',
     'output_on_map' => 'Вывести топонимы на карту',
+    'output_settlements_on_map' => 'Вывести поселения на карту',
     'outside_bounds' => 'выводить объекты за границами',
 
     'place_early' => 'Поселение I пол. XX в.',
@@ -115,7 +116,7 @@ return [
     'settlement_can_not_be_removed' => 'Поселение ":name" не может быть удалено.',
     'settlement_removed' => 'Поселение ":name" удален.',
     'settlement1926' => 'Поселение I пол. ХХ в.',
-    'settlement_can_not_be_removed' => 'Поселение I пол. ХХ в. ":name" не может быть удалено.',
+    'settlement1926_can_not_be_removed' => 'Поселение I пол. ХХ в. ":name" не может быть удалено.',
     'settlement1926_removed' => 'Поселение I пол. ХХ в. ":name" удален.',
     'short_name' => 'сокращенное название',
     'source' => 'Источник',

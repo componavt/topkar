@@ -65,6 +65,7 @@ Route::group(['prefix' => LaravelLocalization::setLocale()], function () {
 
     Route::get('/dict/settlements/list', [SettlementController::class, 'sList']);
     Route::get('/dict/settlements/list_with_districts', [SettlementController::class, 'listWithDistricts']);
+    Route::get('/dict/settlements/on_map', [SettlementController::class, 'onMap'])->name('settlements.on_map');
     Route::get('/dict/settlements/store', [SettlementController::class, 'simpleStore']);
 
     Route::get('/dict/settlements1926/list', [Settlement1926Controller::class, 'slist']);

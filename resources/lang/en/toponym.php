@@ -78,6 +78,7 @@ return [
     'mention' => 'Mention',
     'name' => 'Name',
     'new_toponyms' => 'New toponyms',
+    'no_results_with_coords' => 'None of the matching settlements have coordinates.',
     'not_claster' => 'do not group markers',
 
     'official_name' => 'Title name',
@@ -85,6 +86,7 @@ return [
     'on_vepkar' => 'On VepKar',
     'only_exact_coords' => 'with exact coordinates only',
     'output_on_map' => 'Display toponyms on the map',
+    'output_settlements_on_map' => 'Display settlements on the map',
     'outside_bounds' => 'display objects outside the boundaries',
 
     'place_early' => 'Early 20th-century settlement',

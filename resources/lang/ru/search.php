@@ -13,7 +13,7 @@ return [
     'add_left_context' => 'добавить левый контекст',
     'add_right_context' => 'добавить правый контекст',
     'add_word' => 'добавить в поиск еще слово',
-    'advanced_search'=> 'Расширенный поиск',
+    'advanced_search' => 'Расширенный поиск',
     'and' => 'И',
     'author_or_trans' => 'Автор текста или перевода',
     'choose_pos' => 'Выберите часть речи',
@@ -22,10 +22,11 @@ return [
     'd_t' => 'до',
     'distance' => 'Расстояние',
     'for_text_fields' => '<p>В текстовых полях, если Вам нужен неточный поиск, используйте <span class="warning">процент %</span> для замены любого количества символов, '
-                      . '<span class="warning">подчеркивание _</span> &nbsp; для замены одного символа.</p>'
-                      . '<p>Например, шаблон %ta найдет все строки, оканчивающиеся на ta.</p>',
-    'found_count' => '{0} Не найдено записей.|{1} Найдена <span class="important big">:count</span> запись.|[2,4] Найдено <span class="important big">:count</span> записи.|[2,*] Найдено <span class="important big">:count</span> записей.',
-    'found_toponyms' => '{0} Не найдено топонимов.|{1} Найден <span class="important big">:count</span> топоним.|[2,4] Найдено <span class="important big">:count</span> топонима.|[2,*] Найдено <span class="important big">:count</span> топонимов.',
+        . '<span class="warning">подчеркивание _</span> &nbsp; для замены одного символа.</p>'
+        . '<p>Например, шаблон %ta найдет все строки, оканчивающиеся на ta.</p>',
+    'found_count' => '{0} Не найдено записей.|{1} Найдена <span class="important big">:count</span> запись.|[2,4] Найдено <span class="important big">:count</span> записи.|[5,*] Найдено <span class="important big">:count</span> записей.',
+    'found_toponyms' => '{0} Не найдено топонимов.|{1} Найден <span class="important big">:count</span> топоним.|[2,4] Найдено <span class="important big">:count</span> топонима.|[5,*] Найдено <span class="important big">:count</span> топонимов.',
+    'found_settlements' => '{0} Не найдено поселений.|{1} Найдено <span class="important big">:count</span> поселение.|[2,4] Найдено <span class="important big">:count</span> поселения.|[5,*] Найдено <span class="important big">:count</span> поселений.',
     'in_distance' => 'на расстоянии от :from до :to',
     'or' => 'ИЛИ',
     'regex_title' => 'В поле допустимы шаблоны (Regex и собственные). Вы можете использовать следующие обозначения:',
@@ -48,8 +49,8 @@ return [
     'refine_search' => 'Уточнить запрос',
     'search_results' => 'Результаты поиска',
     'show_by' => 'по',
-    'simple_search'=> 'Простой поиск',
-//    'title_or_trans' => 'Заголовок текста или перевода',
+    'simple_search' => 'Простой поиск',
+    //    'title_or_trans' => 'Заголовок текста или перевода',
     'year_from' => 'год (с)',
     'year_to' => 'год (по)',
 ];

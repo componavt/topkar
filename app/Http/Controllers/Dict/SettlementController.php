@@ -27,7 +27,7 @@ class SettlementController extends Controller
     {
         $this->middleware(
             'is_editor',
-            ['except' => ['index', 'list', 'show', 'sList']]
+            ['except' => ['index', 'list', 'onMap', 'show', 'sList']]
         );
         $this->url_args = Settlement::urlArgs($request);
 
@@ -66,6 +66,47 @@ class SettlementController extends Controller
                 'url_args'
             )
         );
+    }
+
+    public function onMap()
+    {
+        $url_args = $this->url_args;
+        $args_by_get = $this->args_by_get;
+        $locale = app()->getLocale();
+
+        $query = Settlement::search($url_args);
+        $total_rec = (clone $query)->count();
+
+        $objs = $query
+            ->where('latitude', '>', 0)
+            ->where('longitude', '>', 0)
+            ->get()
+            ->map(function ($settlement) {
+                return [
+                    'lat' => (float) $settlement->latitude,
+                    'lon' => (float) $settlement->longitude,
+                    'color' => 'blue',
+                    'popup' => '<a href="' . e(route('settlements.show', $settlement)) . '">'
+                        . e($settlement->name) . '</a>',
+                ];
+            });
+
+        $show_count = $objs->count();
+        $region_values = ['' => null] + Region::getList();
+        $district_values = District::getList();
+        $sort_values = Settlement::sortList();
+
+        return view('dict.settlements.on_map', compact(
+            'url_args',
+            'args_by_get',
+            'locale',
+            'objs',
+            'total_rec',
+            'show_count',
+            'region_values',
+            'district_values',
+            'sort_values'
+        ));
     }
 
     public function validateRequest(Request $request)
