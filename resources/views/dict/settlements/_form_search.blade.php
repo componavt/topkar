@@ -2,7 +2,7 @@
                              'method' => 'get'])
         !!}
 <div class="row">
-    <div class="col-md-4">
+    <div class="{{ !empty($show_coordinates_filter) ? 'col-md-3' : 'col-md-4' }}">
         @include('widgets.form.formitem._text',
                 ['name' => 'search_name',
                  'value' => $url_args['search_name'],
@@ -12,7 +12,7 @@
                  //'help_func' => "callHelp('help-text-fields')",
     -->
     </div>
-    <div class="col-md-4">
+    <div class="{{ !empty($show_coordinates_filter) ? 'col-md-3' : 'col-md-4' }}">
         @include('widgets.form.formitem._select2',
                 ['name' => 'search_regions',
                  'values' => $region_values,
@@ -20,7 +20,7 @@
                  'class'=>'select-region form-control'
                  ])
     </div>
-    <div class="col-md-4">
+    <div class="{{ !empty($show_coordinates_filter) ? 'col-md-3' : 'col-md-4' }}">
         <!-- District1926 -->
         @include('widgets.form.formitem._select2',
                 ['name' => 'search_districts',
@@ -29,6 +29,19 @@
                  'class'=>'select-district form-control'
         ])
     </div>
+@if (!empty($show_coordinates_filter))
+    <div class="col-md-3">
+        @include('widgets.form.formitem._select2', [
+            'name' => 'search_coordinates',
+            'values' => trans('toponym.coordinates_filter_values'),
+            'value' => $url_args['search_coordinates'] ?? '',
+            'is_multiple' => false,
+            'class' => 'select-coordinates form-control',
+        ])
+    </div>
+@elseif (!empty($url_args['search_coordinates']))
+    {!! Form::hidden('search_coordinates', $url_args['search_coordinates']) !!}
+@endif
 </div>
 @include('widgets.form._output_fields')
         {!! Form::close() !!}

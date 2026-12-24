@@ -36,7 +36,7 @@ h2 {
 
 h3 {
     font-size: 24px;
-    font-weight: bold; 
+    font-weight: bold;
     margin-top: 30px;
 }
 
@@ -45,7 +45,7 @@ a {
     text-decoration: underline;
 }
 
-a:focus, 
+a:focus,
 a:hover {
     color: #00402b;
 }
@@ -56,14 +56,14 @@ a:hover {
 }
 
 .imp a,
-.imp a:focus, 
+.imp a:focus,
 .imp a:hover {
     color: #fff;
     text-decoration: underline;
 }
 
 .blank {
-    box-shadow: 0px 1px 16px 0px rgba(74, 97, 147, 0.35); 
+    box-shadow: 0px 1px 16px 0px rgba(74, 97, 147, 0.35);
     padding: 40px 50px 50px;
     margin-bottom: 70px;
 }
@@ -73,32 +73,32 @@ a:hover {
 }
 
 .modal-header .close {
-  margin-top: -2px;
+    margin-top: -2px;
 }
 
 button.close {
-  -webkit-appearance: none;
-  padding: 0;
-  cursor: pointer;
-  background: 0 0;
-  border: 0;
+    -webkit-appearance: none;
+    padding: 0;
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
 }
 
 .close {
-  float: right;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1;
-  color: #000;
-  text-shadow: 0 1px 0 #fff;
-  filter: alpha(opacity=20);
-  opacity: .2;
+    float: right;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    filter: alpha(opacity=20);
+    opacity: .2;
 }
 
 .modal-footer .cancel {
-  color: #000;
-  background-color: #ced4da;
-  border-color: #ced4da;
+    color: #000;
+    background-color: #ced4da;
+    border-color: #ced4da;
 }
 
 .important {
@@ -176,13 +176,18 @@ button.close {
 }
 
 .up-first::first-letter {
-  text-transform: uppercase;
+    text-transform: uppercase;
 }
 
-@media screen and (min-width: 992px) {    
+.normal-weight {
+    font-weight: normal;
+}
+
+@media screen and (min-width: 992px) {
     body {
         font-size: 16px;
     }
+
     h1 {
         font-size: 40px;
         margin: 35px auto 25px;
@@ -190,15 +195,17 @@ button.close {
     }
 }
 
-@media screen and (min-width: 1200px) {    
+@media screen and (min-width: 1200px) {
     body {
         font-size: 18px;
     }
+
     h1 {
         font-size: 55px;
         margin: 40px auto;
         max-width: 1000px;
     }
+
     .bar {
         width: 200px;
     }

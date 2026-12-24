@@ -73,7 +73,7 @@ class Settlement1926Controller extends Controller
         $args_by_get = $this->args_by_get;
         $locale = app()->getLocale();
 
-        $query = Settlement1926::search($url_args);
+        $query = Settlement1926::search(array_replace($url_args, ['search_coordinates' => null]));
         $total_rec = (clone $query)->count();
 
         $objs = $query

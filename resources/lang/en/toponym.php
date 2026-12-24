@@ -35,6 +35,12 @@ return [
     'coord_toponym' => 'toponyms with precise coordinates',
     'coord_toponyms' => 'toponyms and settlements with identical coordinates',
     'coord_settl' => 'toponyms linked to settlement coordinates',
+    'coordinates_filter' => 'Coordinates',
+    'coordinates_filter_values' => [
+        '' => 'Coordinates',
+        'with' => 'With coordinates',
+        'without' => 'Without coordinates',
+    ],
     'coords_from_map' => 'Specify coordinates on the map',
     'coords_max' => 'Coordinates of the upper right corner',
     'coords_min' => 'Coordinates of the lower left corner',

@@ -8,13 +8,13 @@
 @endsection
 
 @section('search_form')
-    @include("dict.settlements1926._form_search")
+    @include("dict.settlements1926._form_search", ['show_coordinates_filter' => 1])
     <div class="row" style='line-height: 26px;'>
         <div class="col-sm-4">
             @include('widgets.found_records', ['n_records'=>$n_records, 'template'=>'settlements'])
         </div>
         <div class="col-sm-8 output_in">
-        @if ($n_records)
+        @if ($n_records && ($url_args['search_coordinates'] ?? null) !== 'without')
             <a class="big" href="{{ route('settlements1926.on_map').$args_by_get }}">{!! __('toponym.output_settlements_on_map') !!}</a>
         @endif
         </div>
@@ -106,8 +106,9 @@
 
 @section('jqueryFunc')
     recDelete('{{ trans('messages.confirm_delete') }}');
-    $('.select-region').select2({allowClear: false, placeholder: '{{trans('toponym.region')}}'});
-    selectDistrict1926('search_regions', '{{app()->getLocale()}}', '{{trans('toponym.district1926')}}', false);
-    selectSelsovet1926('search_regions', 'search_districts1926', '{{app()->getLocale()}}', '{{trans('toponym.selsovet1926')}}', false);
+    $('.select-region').select2({allowClear: false, placeholder: '{{ __('toponym.region') }}'});
+    selectDistrict1926('search_regions', '{{app()->getLocale()}}', '{{ __('toponym.district1926') }}', false);
+    selectSelsovet1926('search_regions', 'search_districts1926', '{{app()->getLocale()}}', '{{ __('toponym.selsovet1926') }}', false);
+    $('.select-coordinates').select2({allowClear: true, placeholder: '{{ __('toponym.coordinates_filter') }}'});
 @stop
 

@@ -11,14 +11,28 @@
     font-family: inherit;
 }
 
-.form-group .select2-container .select2-selection--single {
+.form-group .select2-container--default .select2-selection--single {
+    box-sizing: border-box;
     height: 50px;
-    border-color: #ced4da;
-    box-shadow: 0 0 10px rgba(0, 0, 0, .075);
+    border: 1px solid #c8d0df;
+    border-radius: 0;
+    background-color: #fff;
+    box-shadow: none;
 }
 
 .form-group .select2-container--default .select2-selection--single .select2-selection__rendered {
-    padding: 0.25rem 0.9rem;
+    line-height: 48px;
+    padding: 0 2rem 0 0.9rem;
+}
+
+.form-group .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 0;
+    height: 48px;
+}
+
+.form-group .select2-container--default.select2-container--focus .select2-selection--single,
+.form-group .select2-container--default.select2-container--open .select2-selection--single {
+    background-color: #eff2f8;
 }
 
 .form-control,
@@ -66,10 +80,6 @@
     ;
 }
 
-.form-group .select2-container--default .select2-selection--single {
-    border-radius: 0;
-}
-
 .form-group .select2-container--default .select2-selection--single .select2-selection__placeholder,
 .form-group .select2-container--default .select2-selection--multiple .select2-selection__placeholder {
     font-size: 14px;
@@ -86,4 +96,9 @@
 
 .select2-container--default .select2-selection--multiple .select2-search {
     margin: auto;
+}
+
+.form-group .select2-container--default .select2-selection--multiple .select2-search__field::placeholder {
+    position: relative;
+    top: 2px;
 }

@@ -8,13 +8,13 @@
 @endsection
 
 @section('search_form')
-    @include("dict.settlements._form_search")
+    @include("dict.settlements._form_search", ['show_coordinates_filter' => 1])
     <div class="row" style='line-height: 26px;'>
         <div class="col-sm-4">
             @include('widgets.found_records', ['n_records'=>$n_records, 'template'=>'settlements'])
         </div>
         <div class="col-sm-8 output_in">
-        @if ($n_records)
+        @if ($n_records && ($url_args['search_coordinates'] ?? null) !== 'without')
             <a class="big" href="{{ route('settlements.on_map').$args_by_get }}">{!! __('toponym.output_settlements_on_map') !!}</a>
         @endif
         </div>
@@ -108,7 +108,8 @@
 @endsection
 
 @section('jqueryFunc')
-        recDelete('{{ trans('messages.confirm_delete') }}');
-        $('.select-region').select2({allowClear: false, placeholder: '{{trans('toponym.region')}}'});
-        selectDistrict('search_regions', '{{$locale}}', '{{trans('toponym.district')}}', false);
+    recDelete('{{ trans('messages.confirm_delete') }}');
+    $('.select-region').select2({allowClear: false, placeholder: '{{ __('toponym.region') }}'});
+    selectDistrict('search_regions', '{{$locale}}', '{{ __('toponym.district') }}', false);
+    $('.select-coordinates').select2({allowClear: true, placeholder: '{{ __('toponym.coordinates_filter') }}'});
 @endsection
