@@ -468,32 +468,46 @@ class ToponymController extends Controller
             'updated' => 'Дата создания совпадает, а дата обновления отличается от даты создания не больше, чем на минуту'
             //'struct'=>trans('misc.struct')
         ];
-        //dd($group_by);
-        $toponyms = Toponym::groupBy($group_by)
-            ->havingRaw('count(*) > 1')->get($group_by);
-        //dd($toponyms);
-        $ids = [];
-        foreach ($toponyms as $toponym) {
-            $dubles = Toponym::where('id', '>', 0);
-            foreach ($group_by as $field) {
-                $dubles->where($field, $toponym->{$field});
-            }
-            //dd($dubles->get());
-            /*            if (!$dubles->count()) {
-                continue;
-            }*/
-            if (!empty($check_by['updated'])) {
-                $dubles->whereRaw('TIMESTAMPDIFF(SECOND, created_at, updated_at) < 60');
-            }
-            foreach ($dubles->get('id') as $duble) {
-                $ids[] = $duble->id;
-            }
+        $allowed_fields = array_merge(
+            ['name', 'geotype_id', 'longitude'],
+            $group_by_fields->keys()->all()
+        );
+        $group_by = array_values(array_unique(array_intersect($group_by, $allowed_fields)));
+
+        $duplicate_groups = Toponym::query()
+            ->select(array_map(function ($field) {
+                return "toponyms.{$field} as dup_{$field}";
+            }, $group_by))
+            ->groupBy($group_by)
+            ->havingRaw('COUNT(*) > 1');
+
+        $toponyms = Toponym::search($url_args)
+            ->joinSub($duplicate_groups, 'duplicate_groups', function ($join) use ($group_by) {
+                foreach ($group_by as $field) {
+                    if ($field === 'settlement1926_id') {
+                        $join->whereRaw('(
+            toponyms.settlement1926_id = duplicate_groups.dup_settlement1926_id
+            OR (
+                toponyms.settlement1926_id IS NULL
+                AND duplicate_groups.dup_settlement1926_id IS NULL
+            )
+        )');
+                        continue;
+                    }
+
+                    $join->on("toponyms.{$field}", '<=>', "duplicate_groups.dup_{$field}");
+                }
+            })
+            ->where('toponyms.id', '>', 0);
+
+        if (!empty($check_by['updated'])) {
+            $toponyms->whereRaw(
+                'TIMESTAMPDIFF(SECOND, toponyms.created_at, toponyms.updated_at) < 60'
+            );
         }
-        //dd($ids);
-        $toponyms = Toponym::search($url_args)->whereIn('id', $ids);
-        $n_records = $toponyms->count();
-        //dd($n_records);
-        $toponyms = $toponyms->paginate($this->url_args['portion']);
+
+        $toponyms = $toponyms->paginate($this->url_args['portion'], ['toponyms.*']);
+        $n_records = $toponyms->total();
 
         $district_values = District::getList();
         $district1926_values = District1926::getList();
