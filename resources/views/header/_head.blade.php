@@ -4,20 +4,20 @@
 
         <title>
             @hasSection('headTitle')
-                @yield('headTitle') &mdash; 
+                @yield('headTitle') &mdash;
             @endif
-            
+
             {{ config('app.name', 'TopKar') }}</title>
 
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
-        {!!Html::style('css/font-awesome_5.6.3.css')!!}
+        {!! css('font-awesome_5.6.3') !!}
 
         <!-- Styles -->
         <link rel="stylesheet" href="/css/bootstrap.min.css">
         <link rel="stylesheet" href="/css/languages.min.css">
         <link rel="stylesheet" href="/css/main.css?202312262254">
-        
+
 @yield('headExtra')
-    
-    
+
+

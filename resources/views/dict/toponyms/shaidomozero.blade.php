@@ -6,12 +6,12 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
      integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
      crossorigin=""/>
-        {!!Html::style('css/leaflet.css')!!}  
+    {!! css('leaflet') !!}
 @stop
 
 @section('header', 'Шайдомозеро')
 
-@section('wide-block')   
+@section('wide-block')
     @include('widgets.found_records', ['n_records'=>$n_records])
     <div id="mapid" style="width: 1350px; height: 1500px;"></div>
 @stop

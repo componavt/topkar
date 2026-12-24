@@ -51,6 +51,7 @@ trait ToponymSearch
             'search_structs'    => (array)$request->input('search_structs'),
             'search_structhiers'    => (array)$request->input('search_structhiers'),
             'search_toponym'    => $request->input('search_toponym'),
+            'search_wrongname' => $request->input('search_wrongname'),
             'search_year_from'    => (int)$request->input('search_year_from') ? $request->input('search_year_from') : null,
             'search_year_to'    => (int)$request->input('search_year_to') ? (int)$request->input('search_year_to') : null,
             'settlement_link'     => (int)$request->input('settlement_link'),
@@ -84,6 +85,7 @@ trait ToponymSearch
         $toponyms = self::searchByEvents($toponyms, $url_args['search_informants'], $url_args['search_recorders']);
         $toponyms = self::searchBySources($toponyms, $url_args['search_sources'], $url_args['search_year_from'], $url_args['search_year_to']);
         $toponyms = self::searchBySourceText($toponyms, $url_args['search_source_text']);
+        $toponyms = self::searchByWrongName($toponyms, $url_args['search_wrongname'] ?? null);
         //    $toponyms = self::searchByBounds($toponyms, $url_args); не выбираются топонимы без точных координат
 
         if ($url_args['search_lang']) {
@@ -132,6 +134,23 @@ trait ToponymSearch
         }
 
         return $toponyms;
+    }
+
+    public static function searchByWrongName($toponyms, $wrongname)
+    {
+        if (!is_string($wrongname) || trim($wrongname) === '') {
+            return $toponyms;
+        }
+
+        $wrongname_for_search = to_search_form(trim($wrongname));
+
+        if ($wrongname_for_search === '') {
+            return $toponyms;
+        }
+
+        return $toponyms->whereHas('wrongnames', function ($q) use ($wrongname_for_search) {
+            $q->where('name_for_search', 'like', '%' . $wrongname_for_search . '%');
+        });
     }
 
     public static function searchBySourceText($toponyms, $search_source_text)
@@ -349,7 +368,7 @@ trait ToponymSearch
         return $toponyms;
     }
 
-    public static function forMap($limit, $url_args, $with_links=true)
+    public static function forMap($limit, $url_args, $with_links = true)
     {
         $toponyms = self::search($url_args);
         $total_rec = $toponyms->count();
@@ -419,7 +438,7 @@ trait ToponymSearch
         return [$bounds, $url_args];
     }
 
-    public static function toponymsWithCoordsforMap($toponyms, $limit, $url_args, $with_links=true)
+    public static function toponymsWithCoordsforMap($toponyms, $limit, $url_args, $with_links = true)
     {
         $objs = [];
         $checked_ids = [];
@@ -451,7 +470,7 @@ trait ToponymSearch
                 $popup = [$toponym->id => $toponym->name];
             }
             if (isset($objs[$lat . '_' . $lon])) {
-                if ($with_links) {               
+                if ($with_links) {
                     $objs[$lat . '_' . $lon]['popup'] .= '<br>' . $popup;
                 } else {
                     $objs[$lat . '_' . $lon]['popup'][$toponym->id] = $toponym->name;
@@ -467,7 +486,7 @@ trait ToponymSearch
         return [$show_count, $objs, $checked_ids];
     }
 
-    public static function toponymsWithSettl26CoordsforMap($objs, $show_count, $limit, $url_args, $checked_ids, $with_links=true)
+    public static function toponymsWithSettl26CoordsforMap($objs, $show_count, $limit, $url_args, $checked_ids, $with_links = true)
     {
         $toponyms = Toponym::search($url_args)
             ->whereNotIn('id', $checked_ids)
@@ -502,7 +521,7 @@ trait ToponymSearch
         return [$show_count, $objs, $checked_ids];
     }
 
-    public static function toponymsWithSettlCoordsforMap($objs, $show_count, $limit, $url_args, $checked_ids, $with_links=true)
+    public static function toponymsWithSettlCoordsforMap($objs, $show_count, $limit, $url_args, $checked_ids, $with_links = true)
     {
         $toponyms = Toponym::search($url_args)
             ->whereNotIn('id', $checked_ids)
@@ -541,7 +560,7 @@ trait ToponymSearch
         return [$show_count, $objs];
     }
 
-    public static function setToponymToSettlement($objs, $toponym, $settlement, $url_args, $with_links=true)
+    public static function setToponymToSettlement($objs, $toponym, $settlement, $url_args, $with_links = true)
     {
         if ($with_links) {
             $popup = to_show($toponym->name, 'toponym', $toponym)
@@ -550,8 +569,8 @@ trait ToponymSearch
         $lat = $settlement->latitude;
         $lon = $settlement->longitude;
         if (isset($objs[$lat . '_' . $lon])) {
-            if ($with_links) {               
-                $objs[$lat . '_' . $lon]['popup'] .= ($objs[$lat . '_' . $lon]['color'] == 'blue' ? '<br>' : '; '). $popup;
+            if ($with_links) {
+                $objs[$lat . '_' . $lon]['popup'] .= ($objs[$lat . '_' . $lon]['color'] == 'blue' ? '<br>' : '; ') . $popup;
             } else {
                 $objs[$lat . '_' . $lon]['popup'][$toponym->id] = $toponym->name;
             }
@@ -565,13 +584,11 @@ trait ToponymSearch
                     'lon' => $lon,
                     'color' => 'grey'
                 ];
-            if ($with_links) {               
+            if ($with_links) {
                 $objs[$lat . '_' . $lon]['popup'] = '<b>' . $settlement->name . '</b><br>' . $popup;
             } else {
                 $objs[$lat . '_' . $lon]['popup'] = ['s' => $settlement->name, $toponym->id => $toponym->name];
-                
             }
-            
         }
         return $objs;
     }

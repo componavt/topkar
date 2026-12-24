@@ -3,19 +3,19 @@
 @section('headTitle', trans('navigation.structs'))
 @section('header', trans('navigation.structs'))
 
-@section('search_form')   
+@section('search_form')
         @include("misc.structs._form_search")
         @include('widgets.found_records', ['n_records'=>$n_records])
 @endsection
-    
-@section('buttons')   
+
+@section('buttons')
     @if (user_can_edit())
         {!! create_button('m', 'structs', $args_by_get) !!}
     @endif
 @endsection
-    
+
 @if ($structs)
-    @section('table_block')   
+    @section('table_block')
         <h2>{{ __('search.search_results') }}</h2>
         <table class="table table-striped table-hover">
             <tr>
@@ -42,13 +42,13 @@
                 </td>
                 @if (user_can_edit())
                 <td data-th="{{ trans('messages.actions') }}">
-                    @include('widgets.form.button._edit', 
+                    @include('widgets.form.button._edit',
                             ['without_text' => 1,
                              'route' => route('structs.edit', $r)])
-                    @include('widgets.form.button._delete', 
+                    @include('widgets.form.button._delete',
                             ['without_text' => 1,
-                             'route' => 'structs.destroy', 
-                             'args'=>['struct' => $r->id]])             
+                             'route' => 'structs.destroy',
+                             'args'=>['struct' => $r->id]])
                 </td>
                 @endif
              </tr>
@@ -59,7 +59,7 @@
 @endif
 
 @section('footScriptExtra')
-        {!!Html::script('js/rec-delete-link.js')!!}
+    {!! js('rec-delete-link') !!}
 @endsection
 @section('jqueryFunc')
         recDelete('{{ trans('messages.confirm_delete') }}');

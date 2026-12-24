@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}
+    {!! css('select') !!}
 @endsection
 
 @section('headTitle', trans('navigation.duplicates'))
@@ -80,12 +80,13 @@
 @endsection
 
 @section('footScriptExtra')
-        {!!Html::script('js/select2.min.js')!!}
-        {!!Html::script('js/rec-delete-link.js')!!}
-        {!!Html::script('js/forms.js')!!}
-        {!!Html::script('js/lists.js')!!}
-        {!!Html::script('js/special_symbols.js')!!}
+    {!! js('select2.min') !!}
+    {!! js('rec-delete-link') !!}
+    {!! js('forms') !!}
+    {!! js('lists') !!}
+    {!! js('special_symbols') !!}
 @endsection
+
 @section('jqueryFunc')
         recDelete('{{ trans('messages.confirm_delete') }}');
         $('.select-geotype').select2({allowClear: false, placeholder: '{{trans('misc.geotype')}}'});

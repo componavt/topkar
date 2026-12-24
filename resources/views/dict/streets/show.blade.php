@@ -119,7 +119,7 @@
 @endsection
 
 @section('footScriptExtra')
-    {!! Html::script('js/rec-delete-link.js') !!}
+    {!! js('rec-delete-link') !!}
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 
     @if (!empty($street->name_ru) && !empty($street->geometry))

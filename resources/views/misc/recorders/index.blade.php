@@ -65,7 +65,7 @@
 @endif
 
 @section('footScriptExtra')
-        {!!Html::script('js/rec-delete-link.js')!!}
+    {!! js('rec-delete-link') !!}
 @endsection
 @section('jqueryFunc')
         recDelete('{{ trans('messages.confirm_delete') }}');

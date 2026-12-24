@@ -4,12 +4,12 @@
 @section('header', trans('navigation.nladoga'))
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}
+    {!! css('select') !!}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
      integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
      crossorigin=""/>
 <link rel="stylesheet" href="/css/map.css"/>
-        {!!Html::style('css/leaflet.css')!!}
+    {!! css('leaflet') !!}
 @stop
 
 
@@ -48,10 +48,10 @@
 @stop
 
 @section('footScriptExtra')
-        {!!Html::script('js/select2.min.js')!!}
-        {!!Html::script('js/lists.js')!!}
-        {!!Html::script('js/special_symbols.js')!!}
-        @include('widgets.leaflet.objs_on_map'.(empty($url_args['not_claster']) ? '_claster' : ''), ['lon'=>0, 'lat'=>0, 'zoom'=>2])
+    {!! js('select2.min') !!}
+    {!! js('lists') !!}
+    {!! js('special_symbols') !!}
+    @include('widgets.leaflet.objs_on_map'.(empty($url_args['not_claster']) ? '_claster' : ''), ['lon'=>0, 'lat'=>0, 'zoom'=>2])
 @endsection
 
 @section('jqueryFunc')

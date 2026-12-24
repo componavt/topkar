@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}
+    {!! css('select') !!}
 @endsection
 
 @section('headTitle', trans('navigation.toponyms'))
@@ -124,7 +124,7 @@
 @endsection
 
 @section('footScriptExtra')
-        {!! Html::script('js/select2.min.js') !!}
+    {!! js('select2.min') !!}
         {!! js('rec-delete-link') !!}
         {!! js('forms') !!}
         {!! js('lists') !!}

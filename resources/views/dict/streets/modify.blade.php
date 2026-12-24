@@ -1,7 +1,7 @@
 @extends('layouts.page')
 
 @section('headExtra')
-    {!!Html::style('css/select2.min.css')!!}
+    {!! css('select') !!}
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
              integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
              crossorigin=""/>
@@ -16,9 +16,9 @@
 @include('dict.streets._'.$action)
 
 @section('footScriptExtra')
-    {!! Html::script('js/select2.min.js') !!}
-    {!! Html::script('js/special_symbols.js') !!}
-    {!! Html::script('js/toponym.js') !!}
+    {!! js('select2.min') !!}
+    {!! js('special_symbols') !!}
+    {!! js('toponym') !!}
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
        integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
        crossorigin=""></script>

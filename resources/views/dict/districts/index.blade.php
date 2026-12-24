@@ -1,22 +1,22 @@
 @extends('layouts.master')
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}  
+    {!! css('select') !!}
 @stop
 
 @section('header', trans('navigation.districts'))
 
-@section('search_form')   
+@section('search_form')
         @include("dict.districts._form_search", ['route'=> route('districts.index')])
         @include('widgets.found_records', ['n_records'=>$n_records])
 @stop
-    
-@section('buttons')   
+
+@section('buttons')
     @if (user_can_edit())
         {!! create_button('m', 'district', $args_by_get) !!}
     @endif
 @endsection
-    
-@section('table_block')   
+
+@section('table_block')
     @if ($districts->count())
     <h2>{{ __('search.search_results') }}</h2>
     <table class="table table-striped table-hover">
@@ -57,13 +57,13 @@
             </td>
             @if (user_can_edit())
             <td data-th="{{ trans('messages.actions') }}" style="text-align: center">
-                @include('widgets.form.button._edit', 
+                @include('widgets.form.button._edit',
                         ['without_text' => 1,
                          'route' => route('districts.edit', $r)])
-                @include('widgets.form.button._delete', 
+                @include('widgets.form.button._delete',
                         ['without_text' => 1,
-                         'route' => 'districts.destroy', 
-                         'args'=>['district' => $r->id]])             
+                         'route' => 'districts.destroy',
+                         'args'=>['district' => $r->id]])
             </td>
             @endif
         </tr>
@@ -74,8 +74,8 @@
 @stop
 
 @section('footScriptExtra')
-        {!!Html::script('js/select2.min.js')!!}
-        {!!Html::script('js/rec-delete-link.js')!!}
+    {!! js('select2.min') !!}
+    {!! js('rec-delete-link') !!}
 @stop
 @section('jqueryFunc')
         recDelete('{{ trans('messages.confirm_delete') }}');

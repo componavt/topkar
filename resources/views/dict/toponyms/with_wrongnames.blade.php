@@ -5,7 +5,7 @@
 @section('header', trans('navigation.toponyms'))
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}
+    {!! css('select') !!}
 @endsection
 
 @section('search_form')
@@ -52,10 +52,11 @@
 @endsection
 
 @section('footScriptExtra')
-        {!!Html::script('js/select2.min.js')!!}
-        {!!Html::script('js/lists.js')!!}
-        {!!Html::script('js/special_symbols.js')!!}
+    {!! js('select2.min') !!}
+    {!! js('lists') !!}
+    {!! js('special_symbols') !!}
 @endsection
+
 @section('jqueryFunc')
         $('.select-geotype').select2({allowClear: false, placeholder: '{{trans('misc.geotype')}}'});
         $('.select-region').select2({allowClear: false, placeholder: '{{trans('toponym.region')}}'});
@@ -68,6 +69,6 @@
         @foreach (['geotypes', 'regions', 'districts', 'settlements'] as $f)
             $('#search_{{ $f }}').val(null).trigger('change');
         @endforeach
-            $('#search_toponym').val('');
+            $('#search_toponym, #search_wrongname').val('');
         });
 @stop

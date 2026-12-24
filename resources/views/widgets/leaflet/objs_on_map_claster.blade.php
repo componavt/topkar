@@ -3,7 +3,7 @@
        integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
        crossorigin=""></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    {!!Html::style('css/leaflet.css')!!}  
+    {!! css('leaflet') !!}
 
     <style>
         .custom-cluster div {
@@ -32,7 +32,7 @@
     <script>
       // initialize Leaflet
       var map = L.map('mapid').setView({lon:{{empty($lon) ? '33' : $lon}} , lat: {{empty($lat) ? '63.5' : $lat}}}, {{empty($zoom) ? '7' : $zoom}});
-      
+
       @foreach ($objs->groupBy('color') as $color => $tmp)
       var {{ $color }}Icon = L.icon({
         iconUrl: '/images/markers/marker-icon-{{ $color }}.png',
@@ -48,12 +48,12 @@
 
       // show the scale bar on the lower left corner
       L.control.scale().addTo(map);
-      
+
       @if (!empty($bounds))
       var bounds = [
             [{{ $bounds['min_lat'] }}, {{ $bounds['min_lon'] }}], // Юго-западный угол (SW)
             [{{ $bounds['max_lat'] }}, {{ $bounds['max_lon'] }}]  // Северо-восточный угол (NE)
-      ];   
+      ];
       map.fitBounds(bounds);
       @endif
 
@@ -89,14 +89,14 @@
             iconSize: L.point(30, 30)
           });
         }
-      });      
-      
+      });
+
       // добавляем маркеры в кластер
       @foreach ($objs as $obj)
-        var marker = L.marker({ lon:{{ $obj['lon'] }} , lat: {{ $obj['lat'] }} }, 
+        var marker = L.marker({ lon:{{ $obj['lon'] }} , lat: {{ $obj['lat'] }} },
                { icon: {{ $obj['color'] }}Icon })
               .bindPopup('{!! $obj["popup"] !!}'
-        @if ($obj['color'] != 'blue' && mb_strlen($obj["popup"]) > 300 || !empty($url_args['popup_all'])) 
+        @if ($obj['color'] != 'blue' && mb_strlen($obj["popup"]) > 300 || !empty($url_args['popup_all']))
                 ,{
                 @if ($obj['color'] != 'blue' && mb_strlen($obj["popup"]) > 300)
                     maxWidth : {{ mb_strlen($obj["popup"]) < 2400 ? 300+round((mb_strlen($obj["popup"])-300)/3) : 1000 }}
@@ -112,7 +112,7 @@
         @if (!empty($url_args['popup_all']))
             marker.openPopup();
         @endif
-        
+
       // добавляем кластер на карту
         @if ($obj['color'] == 'blue')
           blueCluster.addLayer(marker);
@@ -122,11 +122,11 @@
           violetCluster.addLayer(marker);
         @endif
       @endforeach
-      
-      map.addLayer(blueCluster);  
-      map.addLayer(greyCluster);  
-      map.addLayer(violetCluster);  
-      
+
+      map.addLayer(blueCluster);
+      map.addLayer(greyCluster);
+      map.addLayer(violetCluster);
+
       var selectingMinCoords = false;
       var selectingMaxCoords = false;
       var $minLat = $('input[name="min_lat"]');
@@ -139,7 +139,7 @@
         e.preventDefault();
         selectingMinCoords = true;
         $(map.getContainer()).css('cursor', 'help');
-        
+
         // Скроллим страницу к низу карты
         $('html, body').animate({
             scrollTop: $(map.getContainer()).offset().top + $(map.getContainer()).outerHeight() - $(window).height()
@@ -169,7 +169,7 @@
         e.preventDefault();
         selectingMaxCoords = true;
         $(map.getContainer()).css('cursor', 'help');
-        
+
         // Скроллим страницу к верху карты
         $('html, body').animate({
             scrollTop: $(map.getContainer()).offset().top
@@ -219,6 +219,6 @@
         $(map.getContainer()).css('cursor', '');
 
 //        alert(`Установлены координаты: широта ${lat}, долгота ${lon}`);
-      });      
+      });
     </script>
-@endif    
+@endif

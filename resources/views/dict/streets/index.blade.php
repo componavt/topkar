@@ -4,7 +4,7 @@
 @section('header', trans('navigation.streets'))
 
 @section('headExtra')
-        {!!Html::style('css/select2.min.css')!!}
+    {!! css('select') !!}
 @endsection
 
 @section('search_form')
@@ -76,9 +76,9 @@
 @endif
 
 @section('footScriptExtra')
-        {!!Html::script('js/select2.min.js')!!}
-        {!!Html::script('js/rec-delete-link.js')!!}
-        {!!Html::script('js/lists.js')!!}
+    {!! js('select2.min') !!}
+    {!! js('rec-delete-link') !!}
+    {!! js('lists') !!}
 @endsection
 
 @section('jqueryFunc')

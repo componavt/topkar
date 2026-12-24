@@ -188,8 +188,8 @@
 @stop
 
 @section('footScriptExtra')
-        {!!Html::script('js/rec-delete-link.js')!!}
-        @include('widgets.leaflet.obj_on_map', ['obj'=>$toponym->objOnMap(), 'color' => $toponym->objOnMap() === $toponym ? 'blue' : 'grey'])
+    {!! js('rec-delete-link') !!}
+    @include('widgets.leaflet.obj_on_map', ['obj'=>$toponym->objOnMap(), 'color' => $toponym->objOnMap() === $toponym ? 'blue' : 'grey'])
 @stop
 
 @section('jqueryFunc')

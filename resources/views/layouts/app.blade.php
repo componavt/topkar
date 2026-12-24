@@ -10,7 +10,7 @@
 
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
-        {!!Html::style('css/font-awesome_5.6.3.css')!!}
+        {!! css('font-awesome_5.6.3') !!}
 
         <!-- Styles -->
         <link rel="stylesheet" href="{{ mix('css/app.css') }}">
@@ -21,7 +21,7 @@
         @livewireStyles
 
         {{ $headExtra ?? "" }}
-        
+
         <!-- Scripts -->
         <script src="{{ mix('js/app.js') }}" defer></script>
     </head>
@@ -35,18 +35,18 @@
             <div class="container">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 {{ $header }}
-                </h2> 
-                
+                </h2>
+
                 <div class="search-form">
                 {{ $search_form ?? ''}}
-                </div>                
+                </div>
             </div>
         </header>
 
         <!-- Page Content -->
         <main class="container my-5">
             <div class="py-12">
-                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">     
+                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                     <div class="page">
 @include('layouts.errmsg')
                     {{ $slot }}
@@ -59,17 +59,17 @@
         @stack('modals')
 
         @livewireScripts
-        {!!Html::script('js/jquery-3.6.0.min.js')!!}
-        
+        {!! js('jquery-3.6.0.min') !!}
+
         {{ $footScriptExtra ?? "" }}
-        
+
         <script type="text/javascript">
             $(document).ready(function(){
                 {{ $jqueryFunc ?? "" }}
             });
         </script>
 
-        
+
         @stack('scripts')
     </body>
 </html>

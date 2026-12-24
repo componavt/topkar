@@ -1,5 +1,4 @@
 @import url(special_symbols.css);
-@import url(select.css);
 
 label {
     font-weight: bold;
@@ -9,7 +8,7 @@ label {
     color: #294237;
     border-color: #c8d0df;
     font-size: 18px;
-    padding: 6px 20px;
+    padding: 6px 10px;
 }
 
 .form-control[type=text],
@@ -25,25 +24,9 @@ select.form-control {
 }
 
 .form-control::placeholder {
-    color: #5f749b
-        /*#9ba9c2*/
-    ;
+    color: #5f749b;
     opacity: 0.5;
-    font-size: 12px;
-}
-
-/* Для кроссбраузерности */
-.form-control::-webkit-input-placeholder {
-    font-size: 12px;
-}
-
-.form-control::-moz-placeholder {
-    font-size: 12px;
-    opacity: 1;
-}
-
-.form-control:-ms-input-placeholder {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 input[type="checkbox"]+span,
