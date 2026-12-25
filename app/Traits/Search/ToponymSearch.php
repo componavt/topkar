@@ -565,8 +565,18 @@ trait ToponymSearch
         $show_count += sizeof($toponyms);
         //dump($show_count.',');
 
+        $toponyms->load([
+            'settlements' => function ($query) {
+                $query->withCoords();
+            },
+        ]);
+
         foreach ($toponyms as $toponym) {
-            $objs = self::setToponymToSettlement($objs, $toponym, $toponym->settlements()->withCoords()->first(), $url_args, $with_links);
+            $settlement = $toponym->settlements->count() === 1
+                ? $toponym->settlements->first()
+                : $toponym->settlements()->withCoords()->first();
+
+            $objs = self::setToponymToSettlement($objs, $toponym, $settlement, $url_args, $with_links);
         }
         return [$show_count, $objs];
     }
