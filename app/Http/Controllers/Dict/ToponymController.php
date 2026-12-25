@@ -462,7 +462,7 @@ class ToponymController extends Controller
         ]);
         $check_by = (array)$request->input('check_by');
         $check_by_fields = [
-            'updated' => 'Дата создания совпадает, а дата обновления отличается от даты создания не больше, чем на минуту'
+            'updated' => 'Между созданием и последним обновлением записи прошло меньше минуты'
             //'struct'=>trans('misc.struct')
         ];
         $allowed_fields = array_merge(
