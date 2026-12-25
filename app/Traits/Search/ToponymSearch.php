@@ -556,6 +556,9 @@ trait ToponymSearch
                         }
                     });
             })->take($limit - $show_count)
+            ->when($with_links && !$url_args['popup_all'], function ($query) {
+                $query->with('geotype');
+            })
             ->orderBy('name')->get();
         //dd(to_sql($toponyms));
         //dd($toponyms->count());
