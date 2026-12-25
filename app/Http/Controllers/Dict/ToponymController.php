@@ -181,8 +181,8 @@ class ToponymController extends Controller
         $url_args = $this->url_args;
 
         $toponyms = Toponym::search($url_args)->whereNotNull('wd');
-        $n_records = $toponyms->count();
         $toponyms = $toponyms->paginate($this->url_args['portion']);
+        $n_records = $toponyms->total();
 
         $district_values = District::getList();
         $geotype_values = Geotype::getList();
@@ -214,8 +214,8 @@ class ToponymController extends Controller
         $toponyms = Toponym::search($url_args)->whereIn('id', function ($q) {
             $q->select('toponym_id')->from('wrongnames');
         });
-        $n_records = $toponyms->count();
         $toponyms = $toponyms->paginate($this->url_args['portion']);
+        $n_records = $toponyms->total();
 
         $district_values = District::getList();
         $geotype_values = Geotype::getList();
@@ -251,8 +251,8 @@ class ToponymController extends Controller
                         $q2->select('toponym_id')->from('text_toponym');
                     });
             });
-        $n_records = $toponyms->count();
         $toponyms = $toponyms->paginate($this->url_args['portion']);
+        $n_records = $toponyms->total();
 
         $district_values = District::getList();
         $geotype_values = Geotype::getList();
@@ -357,13 +357,10 @@ class ToponymController extends Controller
         $args_by_get = search_values_by_URL($url_args);
 
         $toponyms = Toponym::search($url_args);
-        //        if (empty($url_args['search_districts']) || !array_intersect($url_args['search_districts'], $nladoga_districts)!=$url_args['search_districts']) {
         $toponyms = $toponyms->whereIn('district_id', $nladoga_districts);
-        //            $url_args['search_districts'] = [];
-        //        }
 
-        $n_records = $toponyms->count();
         $toponyms = $toponyms->paginate($this->url_args['portion']);
+        $n_records = $toponyms->total();
 
         $geotype_values = Geotype::getList();
         $district_values = array_intersect_key(District::getList(), array_flip($nladoga_districts)); // array_flip() превращает массив ключей в ассоциативный массив (['key1' => 0, 'key2' => 1, ...]), и array_intersect_key() оставляет в getList() только те элементы, у которых ключ есть в nladoga_districts.
